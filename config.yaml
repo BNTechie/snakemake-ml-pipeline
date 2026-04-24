@@ -1,0 +1,6 @@
+raw_data: "data/raw/input_data.csv"
+processed_data: "results/processed_data.csv"
+model_file: "results/model.pkl"
+metrics_file: "results/metrics.csv"
+test_size: 0.2
+random_state: 42

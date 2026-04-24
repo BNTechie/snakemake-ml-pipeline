@@ -1,0 +1,38 @@
+Assuming unrestricted shared filesystem usage.
+host: N9HJX426ND
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+evaluate_model        1
+all                   1
+total                 2
+
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Apr 24 16:00:58 2026]
+localrule evaluate_model:
+    input: results/model.pkl
+    output: results/metrics.csv
+    log: logs/evaluate_model.log
+    jobid: 1
+    reason: Missing output files: results/metrics.csv
+    resources: tmpdir=/var/folders/3f/6pzn2nyn32d7wthyxkzsqyxcdrtvym/T
+[Fri Apr 24 16:00:59 2026]
+Finished jobid: 1 (Rule: evaluate_model)
+1 of 2 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Apr 24 16:00:59 2026]
+localrule all:
+    input: results/metrics.csv
+    jobid: 0
+    reason: Input files updated by another job: results/metrics.csv
+    resources: tmpdir=/var/folders/3f/6pzn2nyn32d7wthyxkzsqyxcdrtvym/T
+[Fri Apr 24 16:00:59 2026]
+Finished jobid: 0 (Rule: all)
+2 of 2 steps (100%) done
+Complete log(s): /Users/nbhadra/Documents/github_Nivedita/Medium_Writing/snakemake_ml_pipeline/.snakemake/log/2026-04-24T160057.893717.snakemake.log

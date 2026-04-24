@@ -1,0 +1,84 @@
+Assuming unrestricted shared filesystem usage.
+host: N9HJX426ND
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+preprocess            1
+train_model           1
+evaluate_model        1
+all                   1
+total                 4
+
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Apr 24 15:56:45 2026]
+localrule preprocess:
+    input: data/raw/input_data.csv
+    output: results/processed_data.csv
+    log: logs/preprocess.log
+    jobid: 3
+    reason: Missing output files: results/processed_data.csv
+    resources: tmpdir=/var/folders/3f/6pzn2nyn32d7wthyxkzsqyxcdrtvym/T
+[Fri Apr 24 15:56:46 2026]
+Finished jobid: 3 (Rule: preprocess)
+1 of 4 steps (25%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Apr 24 15:56:46 2026]
+localrule train_model:
+    input: results/processed_data.csv
+    output: results/model.pkl
+    log: logs/train_model.log
+    jobid: 2
+    reason: Missing output files: results/model.pkl; Input files updated by another job: results/processed_data.csv
+    resources: tmpdir=/var/folders/3f/6pzn2nyn32d7wthyxkzsqyxcdrtvym/T
+[Fri Apr 24 15:57:21 2026]
+Finished jobid: 2 (Rule: train_model)
+2 of 4 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Apr 24 15:57:21 2026]
+localrule evaluate_model:
+    input: results/model.pkl
+    output: results/metrics.csv
+    log: logs/evaluate_model.log
+    jobid: 1
+    reason: Missing output files: results/metrics.csv; Input files updated by another job: results/model.pkl
+    resources: tmpdir=/var/folders/3f/6pzn2nyn32d7wthyxkzsqyxcdrtvym/T
+RuleException:
+CalledProcessError in file "/Users/nbhadra/Documents/github_Nivedita/Medium_Writing/snakemake_ml_pipeline/Snakefile", line 43:
+Command 'set -euo pipefail;  
+        python scripts/evaluate_model.py results/model.pkl results/metrics.csv > logs/evaluate_model.log 2>&1' returned non-zero exit status 1.
+[Fri Apr 24 15:57:22 2026]
+Error in rule evaluate_model:
+    message: None
+    jobid: 1
+    input: results/model.pkl
+    output: results/metrics.csv
+    log: logs/evaluate_model.log (check log file(s) for error details)
+    shell:
+        
+        python scripts/evaluate_model.py results/model.pkl results/metrics.csv > logs/evaluate_model.log 2>&1
+        
+        (command exited with non-zero exit code)
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Fri Apr 24 15:57:22 2026]
+Error in rule evaluate_model:
+    message: None
+    jobid: 1
+    input: results/model.pkl
+    output: results/metrics.csv
+    log: logs/evaluate_model.log (check log file(s) for error details)
+    shell:
+        
+        python scripts/evaluate_model.py results/model.pkl results/metrics.csv > logs/evaluate_model.log 2>&1
+        
+        (command exited with non-zero exit code)
+Complete log(s): /Users/nbhadra/Documents/github_Nivedita/Medium_Writing/snakemake_ml_pipeline/.snakemake/log/2026-04-24T155638.386862.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.
